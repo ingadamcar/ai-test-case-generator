@@ -1,0 +1,7 @@
+Como usuario registrado quiero iniciar sesión con mi correo y contraseña
+para acceder a mi cuenta.
+
+Criterios de aceptación:
+- Con correo y contraseña correctos, el sistema permite el acceso.
+- Con contraseña incorrecta, el sistema muestra un error y no permite el acceso.
+- Si los campos están vacíos, el sistema pide completarlos.
