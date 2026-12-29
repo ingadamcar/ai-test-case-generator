@@ -11,6 +11,8 @@ historia escrita -> casos de prueba -> archivo JSON.
 import json
 from pathlib import Path
 
+from validador import validar_casos
+
 # Cada caso de prueba es un diccionario con 4 datos:
 # - id: identificador único
 # - titulo: qué se prueba
@@ -45,14 +47,20 @@ def main() -> None:
     print("Historia de usuario leída:")
     print(historia)
 
+    # Paso 2: antes de guardar, el validador revisa cada caso.
+    # Solo los casos completos llegan al archivo final.
+    validos, errores = validar_casos(CASOS_DE_EJEMPLO)
+    for error in errores:
+        print(f"Caso rechazado -> {error}")
+
     salida = carpeta / "output" / "casos.json"
     salida.parent.mkdir(exist_ok=True)
     salida.write_text(
-        json.dumps(CASOS_DE_EJEMPLO, ensure_ascii=False, indent=2),
+        json.dumps(validos, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
-    print(f"Se generaron {len(CASOS_DE_EJEMPLO)} casos de prueba en: {salida}")
+    print(f"Se generaron {len(validos)} casos válidos en: {salida}")
 
 
 if __name__ == "__main__":
